@@ -18,15 +18,15 @@ One MCP server for AI agents that handle untrusted data. It covers four jobs:
 | `pii_list_detectors` | Free (local) | Catalog of detectors, redaction styles, and pricing for every paid tool |
 | `pii_scan_text` | Free (local) | Finds PII and secrets in text. Findings are paged and show masked values only |
 | `pii_redact_text` | Free (local) | Redacts with placeholder, mask or hash style. Can return a placeholder map |
-| `pii_guard_documents` | $0.003/doc + $0.0005/finding | Adds NER names/addresses, URLs and PDFs, and restore mode |
+| `pii_guard_documents` | $0.0015/doc + $0.0002/finding | Adds NER names/addresses, URLs and PDFs, and restore mode |
 | `email_check_syntax` | Free (local) | Syntax, normalization, typo suggestions, disposable/role/free-provider flags |
-| `email_validate_deliverability` | $0.002/email | DNS/MX, null MX, SPF/DMARC, mail provider, verdict |
+| `email_validate_deliverability` | $0.00079/email | DNS/MX, null MX, SPF/DMARC, mail provider, verdict |
 | `sanctions_list_sources` | Free (local) | Lists covered, issuing authorities, disclaimer |
-| `sanctions_screen_names` | $0.005/name | Fuzzy screening against OFAC SDN/Consolidated, EU, UK and UN |
+| `sanctions_screen_names` | $0.003/name + $0.007/call | Fuzzy screening against OFAC SDN/Consolidated, EU, UK and UN |
 | `osv_query_packages` | Free (api.osv.dev) | Vulnerable or not, plus advisory IDs, for up to 200 exact versions |
 | `osv_get_vulnerability` | Free (api.osv.dev) | Full OSV advisory records |
-| `osv_audit_dependencies` | $0.0009/package + $0.0028/vuln | Manifest/lockfile audit with severity, fixes and recommended version |
-| `trust_screen_lead` | $0.002/email + $0.005/name | Email check and sanctions screening in parallel, merged into a pass/review/block decision per lead |
+| `osv_audit_dependencies` | $0.0005/package + $0.0015/vuln | Manifest/lockfile audit with severity, fixes and recommended version |
+| `trust_screen_lead` | $0.00079/email + $0.003/name + $0.007/call | Email check and sanctions screening in parallel, merged into a pass/review/block decision per lead |
 
 Every tool description has WHAT / WHEN / WHEN NOT / COST / RETURNS / EXAMPLE sections. Outputs are paged (`limit`, `offset`, `nextOffset`, `hasMore`). Errors use named codes: `APIFY_TOKEN_MISSING`, `APIFY_TOKEN_INVALID`, `APIFY_PAYMENT_REQUIRED`, `APIFY_ACTOR_RUN_FAILED`, `APIFY_TIMEOUT`, `INPUT_EMPTY`, `INPUT_TOO_LARGE`, `INVALID_ECOSYSTEM`, `OSV_FETCH_FAILED` and `VULN_NOT_FOUND`.
 
