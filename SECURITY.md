@@ -15,5 +15,17 @@
 - **HTTP mode** (`--http`) binds to `127.0.0.1` by default, accepts only `POST /mcp`, and caps request bodies at 5 MB.
 - **Dependencies:** three runtime deps (`@modelcontextprotocol/sdk`, `zod`, `libphonenumber-js`). Lockfile committed, `npm audit` clean at release, and the Docker build uses `npm ci --ignore-scripts`.
 
-## Reporting
-Email fairquery@proton.me with details. Please do not open public issues for vulnerabilities.
+## Supported versions
+| Version | Supported |
+| --- | --- |
+| 1.0.x (latest npm release of `@fairquery/agent-trust-mcp`) | Yes |
+| Older releases | No. Please upgrade first |
+
+## Reporting a vulnerability
+Please **do not open a public issue** for security problems.
+- Email **fairquery@proton.me** with a description, the affected version, reproduction steps and the impact. Or
+- Use **Report a vulnerability** on this repository's **Security** tab (GitHub private vulnerability reporting).
+
+Response targets: acknowledgement within **3 business days**, initial assessment within **7 days**, and a fix or mitigation for critical issues within **30 days**, with coordinated disclosure and credit if you want it.
+
+Full data-handling details for all Fairquery tools: https://fairquery.github.io/security/
