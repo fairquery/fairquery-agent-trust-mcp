@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3 - 2026-10-17
+- Docs only (Glama TDQS "Parameters"): every tool's PARAMETERS line now explains what the input schema cannot: cross-field rules (one of texts/documentUrls, names/queries, packages/manifestText), which options are ignored in which mode, normalization and matching rules (case-insensitive entityTypes, whole-value allowList, ecosystem aliases), how limit/offset paging interacts with billing (paid tools re-run on every call), and how each flag changes verdicts, decisions or cost. Input schema descriptions now state optional/required, default, allowed values, format/pattern, ranges and an example for every parameter. No behavior, validation, limit or price changes.
+
 ## 1.0.2 - 2026-10-17
 - Fix: `email_check_syntax` flagged typo-squats of major providers (gmial.com, hotmial.com, ...) as disposable because they appear in the upstream disposable list. They now report only `POSSIBLE_TYPO` with `did_you_mean`. Smoke test covers it.
 
