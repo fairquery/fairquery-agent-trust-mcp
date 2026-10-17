@@ -32,9 +32,33 @@ Every tool description has WHAT / WHEN / WHEN NOT / COST / RETURNS / EXAMPLE sec
 
 Paid tools use these Apify Actors: `fairquery/llm-data-guard-pii-secrets`, `fairquery/email-validator-mx-disposable`, `fairquery/sanctions-watchlist-screener` and `fairquery/osv-dependency-vulnerability-check`.
 
+## When to use which tool
+
+| You want to… | Use | Cost |
+|---|---|---|
+| Check a prompt, ticket or log for PII and secrets before it reaches an LLM | `pii_scan_text`, then `pii_redact_text` | Free, local |
+| Also catch names and addresses, scan PDFs or URLs, or restore placeholders after the LLM answers | `pii_guard_documents` | Paid |
+| Catch typos, disposable or role addresses on a signup form | `email_check_syntax` | Free, local |
+| Check that an email's domain can receive mail (MX, null MX, SPF/DMARC) | `email_validate_deliverability` | Paid |
+| See which sanctions lists are covered and the disclaimer | `sanctions_list_sources` | Free, local |
+| Screen people or companies against OFAC, EU, UK and UN sanctions lists | `sanctions_screen_names` | Paid |
+| Get a pass/review/block decision for a new lead (email and name together) | `trust_screen_lead` | Paid |
+| Find out whether exact package versions have known vulnerabilities | `osv_query_packages`, then `osv_get_vulnerability` for details | Free (api.osv.dev) |
+| Audit a whole manifest or lockfile with severity, fixed and recommended versions | `osv_audit_dependencies` | Paid |
+
+Start with the free tools. Use a paid tool only when you need what it adds; each paid call runs an Apify Actor billed to your own token.
+
 ## Install
 
 Requires Node.js 20 or later. `APIFY_TOKEN` is optional and only needed for paid tools. Get one at <https://console.apify.com/settings/integrations>.
+
+Quick start (stdio):
+
+```bash
+npx -y @fairquery/agent-trust-mcp
+```
+
+The configs below run the [npm package](https://www.npmjs.com/package/@fairquery/agent-trust-mcp) with `npx -y`: no clone or build step needed.
 
 ### Claude Desktop (`claude_desktop_config.json`)
 ```json
@@ -42,7 +66,7 @@ Requires Node.js 20 or later. `APIFY_TOKEN` is optional and only needed for paid
   "mcpServers": {
     "fairquery-trust": {
       "command": "npx",
-      "args": ["-y", "github:fairquery/fairquery-agent-trust-mcp"],
+      "args": ["-y", "@fairquery/agent-trust-mcp"],
       "env": { "APIFY_TOKEN": "<optional-your-apify-token>" }
     }
   }
@@ -55,7 +79,7 @@ Requires Node.js 20 or later. `APIFY_TOKEN` is optional and only needed for paid
   "mcpServers": {
     "fairquery-trust": {
       "command": "npx",
-      "args": ["-y", "github:fairquery/fairquery-agent-trust-mcp"],
+      "args": ["-y", "@fairquery/agent-trust-mcp"],
       "env": { "APIFY_TOKEN": "<optional-your-apify-token>" }
     }
   }
@@ -70,7 +94,7 @@ Requires Node.js 20 or later. `APIFY_TOKEN` is optional and only needed for paid
     "fairquery-trust": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "github:fairquery/fairquery-agent-trust-mcp"],
+      "args": ["-y", "@fairquery/agent-trust-mcp"],
       "env": { "APIFY_TOKEN": "${input:apify-token}" }
     }
   }
