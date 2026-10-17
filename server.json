@@ -2,17 +2,28 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.fairquery/fairquery-agent-trust-mcp",
   "title": "Fairquery Agent Trust & Data Safety",
-  "description": "PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents. Free local tools; optional paid deep tools.",
-  "repository": { "url": "https://github.com/fairquery/fairquery-agent-trust-mcp", "source": "github" },
+  "description": "PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents.",
+  "repository": {
+    "url": "https://github.com/fairquery/fairquery-agent-trust-mcp",
+    "source": "github"
+  },
   "version": "1.0.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@fairquery/agent-trust-mcp",
       "version": "1.0.0",
-      "transport": { "type": "stdio" },
+      "transport": {
+        "type": "stdio"
+      },
       "environmentVariables": [
-        { "name": "APIFY_TOKEN", "description": "Optional. Your own Apify API token, only needed for paid tools (billed to your Apify account).", "isRequired": false, "isSecret": true, "format": "string" }
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Optional. Your own Apify API token, only needed for paid tools (billed to your Apify account).",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
       ]
     }
   ]
