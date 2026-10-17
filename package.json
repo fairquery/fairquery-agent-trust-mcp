@@ -1,6 +1,6 @@
 {
   "name": "@fairquery/agent-trust-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "mcpName": "io.github.fairquery/fairquery-agent-trust-mcp",
   "description": "Fairquery Agent Trust & Data Safety MCP server: PII/secret redaction, email validation, sanctions screening and dependency vulnerability checks for AI agents. Free local tools + optional paid Apify-backed deep tools.",
   "type": "module",

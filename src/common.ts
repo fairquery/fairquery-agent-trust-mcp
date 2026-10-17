@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-export const VERSION = '1.0.2';
+export const VERSION = '1.0.3';
 const APIFY_BASE = 'https://api.apify.com/v2';
 export const DEFAULT_TIMEOUT_MS = 20_000;
 export const ACTOR_TIMEOUT_SECS = 300;
@@ -68,14 +68,14 @@ export function compact(args: Record<string, unknown>): Record<string, unknown> 
 }
 
 export const limitArg = (def: number, max: number) =>
-    z.number().int().min(1).max(max).default(def).describe(`Page size: items to return, integer 1-${max} (default ${def})`);
+    z.number().int().min(1).max(max).default(def).describe(`Optional page size: items to return, integer 1-${max} (default ${def}). Example: ${Math.min(def, 50)}`);
 export const offsetArg = z
     .number()
     .int()
     .min(0)
     .max(1_000_000)
     .default(0)
-    .describe('Items to skip for paging, integer >= 0 (default 0); pass nextOffset from the previous response');
+    .describe('Optional zero-based number of items to skip, integer 0-1000000 (default 0); pass nextOffset from the previous response, e.g. 100');
 
 /** Fixed hosts the free tools may contact. No user-controlled URL is ever fetched by a free tool. */
 const FREE_HOST_ALLOWLIST = new Set(['api.osv.dev']);
