@@ -300,7 +300,7 @@ export function createServer(): McpServer {
         title: 'Screen names against OFAC/EU/UK/UN sanctions (paid)',
         description: guide({
             WHAT: 'Runs the Fairquery Apify Actor sanctions-watchlist-screener: fuzzy-match people/organisations against OFAC SDN, OFAC Consolidated, EU, UK and UN lists downloaded fresh from official sources each run; optional country/DOB filters.',
-            WHEN: 'KYC/KYB onboarding, vendor/counterparty checks, bulk re-screening. Put all names in ONE call (lists download once per run, ~10-40 s).',
+            WHEN: 'KYC/KYB onboarding, vendor/counterparty checks, bulk re-screening. Put all names in ONE call (lists download once per run, usually 10-40 s, up to ~60 s).',
             'WHEN NOT': 'PEP/adverse media, certified compliance decisions. For coverage info use free sanctions_list_sources.',
             COST: `Paid, billed to YOUR Apify account via your APIFY_TOKEN: ${PRICING.sanctions_screen_names} screened. 200 names ~ $1.00.`,
             RETURNS: `Paged rows type="screening" (query, status potential_match|no_match, best_score, match_count, matches[] with list/programs/countries/score, lists_screened, lists_unavailable, disclaimer) or type="error". Tool errors: INPUT_EMPTY, APIFY_TOKEN_MISSING, APIFY_TOKEN_INVALID, APIFY_PAYMENT_REQUIRED, APIFY_ACTOR_RUN_FAILED, APIFY_TIMEOUT. ${SANCTIONS_DISCLAIMER}`,
