@@ -1,6 +1,6 @@
 {
   "name": "@fairquery/agent-trust-mcp",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "mcpName": "io.github.fairquery/fairquery-agent-trust-mcp",
   "description": "Fairquery Agent Trust & Data Safety MCP server: PII/secret redaction, email validation, sanctions screening and dependency vulnerability checks for AI agents. Free local tools + optional paid Apify-backed deep tools.",
   "type": "module",
@@ -29,6 +29,10 @@
     "type": "git",
     "url": "git+https://github.com/fairquery/fairquery-agent-trust-mcp.git"
   },
+  "homepage": "https://fairquery.github.io/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "bugs": {
+    "url": "https://github.com/fairquery/fairquery-agent-trust-mcp/issues"
+  },
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -40,7 +44,22 @@
     "ofac",
     "osv",
     "vulnerability",
-    "ai-agents"
+    "ai-agents",
+    "mcp-server",
+    "model-context-protocol-server",
+    "claude",
+    "claude-desktop",
+    "cursor",
+    "pii-redaction",
+    "pii-detection",
+    "sanctions-screening",
+    "kyc",
+    "aml",
+    "cve",
+    "llm-security",
+    "disposable-email",
+    "email-verification",
+    "secret-scanning"
   ],
   "author": "Fairquery <fairquery@proton.me>",
   "license": "MIT",
