@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fairquery/fairquery-agent-trust-mcp",
   "title": "Fairquery Agent Trust & Data Safety",
   "description": "PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents.",
