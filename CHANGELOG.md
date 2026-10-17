@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2026-10-17
+- Prices: tool COST text updated to the new Fairquery Actor prices (effective 2026-10-17): email $0.00079/email (was $0.002), sanctions $0.003/name + $0.007 per run (was $0.005/name + $0.00005), PII guard $0.0015/doc + $0.0002/finding (was $0.003 + $0.0005), OSV $0.0005/package + $0.0015/vulnerability (was $0.0009 + $0.0028). Worked examples recomputed.
+- Tool text: sanctions lists now come from a cache in your Apify account that is at most 6 h old (otherwise re-downloaded), and every row reports each list's publication date. No behavior, input or limit changes in this package.
+
 ## 1.0.4 - 2026-10-17
 - Docs: install snippets for Claude Desktop, Cursor and VS Code now use the npm package (`npx -y @fairquery/agent-trust-mcp`) instead of `github:fairquery/...`, plus a one-line quick start.
 - Docs: new "When to use which tool" table in the README.
