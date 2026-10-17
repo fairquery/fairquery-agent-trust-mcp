@@ -3,16 +3,17 @@
   "name": "io.github.fairquery/fairquery-agent-trust-mcp",
   "title": "Fairquery Agent Trust & Data Safety",
   "description": "PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents.",
+  "websiteUrl": "https://fairquery.github.io/posts/give-ai-agent-trust-safety-tools-mcp-server/",
   "repository": {
     "url": "https://github.com/fairquery/fairquery-agent-trust-mcp",
     "source": "github"
   },
-  "version": "1.0.5",
+  "version": "1.0.6",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@fairquery/agent-trust-mcp",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "transport": {
         "type": "stdio"
       },
