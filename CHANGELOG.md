@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-10-17
+- Every tool description now has BEHAVIOR (read-only/idempotent, network calls, latency, limits) and PARAMETERS (meaning and defaults, incl. limit/offset/minScore/allowFreeProviders) lines. No behavior or name changes.
+- GitHub Actions CI (Node 20 and 22): install, build, smoke test.
+
 ## 1.0.0 - 2026-10-17
 - First release. Bundles four Fairquery tool families into one MCP server (12 tools).
 - Free, local: `pii_list_detectors`, `pii_scan_text`, `pii_redact_text`, `email_check_syntax`, `sanctions_list_sources`, `osv_query_packages`, `osv_get_vulnerability` (the two OSV tools call only api.osv.dev).
