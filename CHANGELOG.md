@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2 - 2026-10-17
+- Fix: `email_check_syntax` flagged typo-squats of major providers (gmial.com, hotmial.com, ...) as disposable because they appear in the upstream disposable list. They now report only `POSSIBLE_TYPO` with `did_you_mean`. Smoke test covers it.
+
 ## 1.0.1 - 2026-10-17
 - Every tool description now has BEHAVIOR (read-only/idempotent, network calls, latency, limits) and PARAMETERS (meaning and defaults, incl. limit/offset/minScore/allowFreeProviders) lines. No behavior or name changes.
 - GitHub Actions CI (Node 20 and 22): install, build, smoke test.
