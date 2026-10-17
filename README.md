@@ -1,5 +1,7 @@
 # Fairquery Agent Trust & Data Safety (MCP server)
 
+[![CI](https://github.com/fairquery/fairquery-agent-trust-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/fairquery/fairquery-agent-trust-mcp/actions/workflows/ci.yml)
+
 One MCP server for AI agents that handle untrusted data. It covers four jobs:
 
 - **PII and secret redaction**: check text before it reaches an LLM.
