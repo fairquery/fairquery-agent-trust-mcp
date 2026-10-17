@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0 - 2026-10-17
+- First release. Bundles four Fairquery tool families into one MCP server (12 tools).
+- Free, local: `pii_list_detectors`, `pii_scan_text`, `pii_redact_text`, `email_check_syntax`, `sanctions_list_sources`, `osv_query_packages`, `osv_get_vulnerability` (the two OSV tools call only api.osv.dev).
+- Paid, with your own `APIFY_TOKEN`: `pii_guard_documents`, `email_validate_deliverability`, `sanctions_screen_names`, `osv_audit_dependencies`, `trust_screen_lead`.
+- Every tool: family prefix, WHAT/WHEN/WHEN NOT/COST/RETURNS/EXAMPLE guide, paged output, named error codes.
+- stdio transport, plus Streamable HTTP with `--http`. Dockerfile, glama.json, server.json, smoke and live tests.
