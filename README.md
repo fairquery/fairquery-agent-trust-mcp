@@ -103,6 +103,12 @@ The configs below run the [npm package](https://www.npmjs.com/package/@fairquery
 }
 ```
 
+### Gemini CLI
+```bash
+gemini extensions install https://github.com/fairquery/fairquery-agent-trust-mcp
+```
+`gemini-extension.json` runs the npm package with `npx` and asks for one optional, sensitive setting: **your own** Apify API token (leave it empty for the free tools). Change it later with `gemini extensions config fairquery-agent-trust`.
+
 ### From source / Docker
 ```bash
 git clone https://github.com/fairquery/fairquery-agent-trust-mcp && cd fairquery-agent-trust-mcp
