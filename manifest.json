@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "fairquery-agent-trust-mcp",
   "display_name": "Fairquery Agent Trust & Data Safety",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "description": "Local MCP server: PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents. Free local tools; optional paid tools use your own Apify token.",
   "long_description": "Runs on your machine over stdio. Free tools need no account or token: PII and secret scanning/redaction, email syntax/typo/disposable checks, the sanctions list catalog, and OSV.dev vulnerability lookups (package names and versions are sent from your machine to api.osv.dev). Optional paid tools run public Fairquery Actors on Apify with YOUR OWN Apify API token and are billed to your Apify account; leave the token empty to use only the free tools. Fairquery code sends nothing to Fairquery. Tip: use an Apify scoped token limited to running fairquery/* Actors.",
   "author": {
@@ -34,6 +34,7 @@
     { "name": "pii_list_detectors", "description": "Free (local). Catalog of detectors, redaction styles and pricing for every paid tool." },
     { "name": "pii_scan_text", "description": "Free (local). Find PII and secrets in text; findings show masked values only." },
     { "name": "pii_redact_text", "description": "Free (local). Redact PII and secrets with placeholder, mask or hash style." },
+    { "name": "pii_restore_text", "description": "Free (local). Put original values back into an LLM answer using the placeholder map from pii_redact_text." },
     { "name": "pii_guard_documents", "description": "Paid (your Apify token). Adds NER names/addresses, URLs and PDFs, and restore mode." },
     { "name": "email_check_syntax", "description": "Free (local). Syntax, normalization, typo suggestions, disposable/role/free-provider flags." },
     { "name": "email_validate_deliverability", "description": "Paid (your Apify token). DNS/MX, null MX, SPF/DMARC, mail provider and a verdict." },
