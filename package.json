@@ -22,7 +22,7 @@
     "test:live": "node scripts/live-test.mjs",
     "test:paid": "node scripts/live-test.mjs --paid",
     "build:mcpb": "bash scripts/build-mcpb.sh",
-    "test:mcpb": "MCPB_TEST_FREE_CALL='{\"name\":\"email_check_syntax\",\"arguments\":{\"emails\":[\"someone@gmial.com\"]}}' MCPB_TEST_PAID_CALL='{\"name\":\"sanctions_screen_names\",\"arguments\":{\"names\":[\"x\"]}}' node scripts/test-mcpb.mjs build/fairquery-agent-trust-mcp-$npm_package_version.mcpb",
+    "test:mcpb": "export MCPB_TEST_FREE_CALL='{\"name\":\"email_check_syntax\",\"arguments\":{\"emails\":[\"someone@gmial.com\"]}}' MCPB_TEST_PAID_CALL='{\"name\":\"sanctions_screen_names\",\"arguments\":{\"names\":[\"x\"]}}' && node scripts/test-mcpb.mjs build/fairquery-agent-trust-mcp-$npm_package_version.mcpb && node scripts/test-mcpb.mjs build/fairquery-agent-trust-mcp-$npm_package_version-smithery.mcpb build/fairquery-agent-trust-mcp-$npm_package_version.mcpb",
     "test:token": "node scripts/test-token.mjs"
   },
   "engines": {
