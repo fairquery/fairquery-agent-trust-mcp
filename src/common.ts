@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-export const VERSION = '1.0.7';
+export const VERSION = '1.0.8';
 const APIFY_BASE = 'https://api.apify.com/v2';
 export const DEFAULT_TIMEOUT_MS = 20_000;
 export const ACTOR_TIMEOUT_SECS = 300;
