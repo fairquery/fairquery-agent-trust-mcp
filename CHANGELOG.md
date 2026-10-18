@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased (repo only, not an npm release)
+- Packaging: `manifest.json` (MCPB manifest 0.3), `assets/icon.png`, `npm run build:mcpb` and `npm run test:mcpb` to build and test a local-install `.mcpb` bundle (for Smithery's local install and MCPB-aware clients). `APIFY_TOKEN` is an optional, sensitive user setting that defaults to empty. No server code, tool, input, limit or price changes; the npm package stays 1.0.6.
+
 ## 1.0.6 - 2026-10-17
 - Metadata only: more npm keywords (mcp-server, claude, cursor, pii-redaction, sanctions-screening, kyc, aml, cve, llm-security, ...), `homepage` points to the setup guide, `bugs` URL, and `websiteUrl` in the MCP Registry entry. No behavior, input, limit or price changes.
 

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "fairquery-agent-trust-mcp",
+  "display_name": "Fairquery Agent Trust & Data Safety",
+  "version": "1.0.6",
+  "description": "Local MCP server: PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents. Free local tools; optional paid tools use your own Apify token.",
+  "long_description": "Runs on your machine over stdio. Free tools need no account or token: PII and secret scanning/redaction, email syntax/typo/disposable checks, the sanctions list catalog, and OSV.dev vulnerability lookups (package names and versions are sent from your machine to api.osv.dev). Optional paid tools run public Fairquery Actors on Apify with YOUR OWN Apify API token and are billed to your Apify account; leave the token empty to use only the free tools. Fairquery code sends nothing to Fairquery. Tip: use an Apify scoped token limited to running fairquery/* Actors.",
+  "author": {
+    "name": "Fairquery",
+    "email": "fairquery@proton.me",
+    "url": "https://fairquery.github.io/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fairquery/fairquery-agent-trust-mcp"
+  },
+  "homepage": "https://fairquery.github.io/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "documentation": "https://github.com/fairquery/fairquery-agent-trust-mcp#readme",
+  "support": "https://github.com/fairquery/fairquery-agent-trust-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "pii_list_detectors", "description": "Free (local). Catalog of detectors, redaction styles and pricing for every paid tool." },
+    { "name": "pii_scan_text", "description": "Free (local). Find PII and secrets in text; findings show masked values only." },
+    { "name": "pii_redact_text", "description": "Free (local). Redact PII and secrets with placeholder, mask or hash style." },
+    { "name": "pii_guard_documents", "description": "Paid (your Apify token). Adds NER names/addresses, URLs and PDFs, and restore mode." },
+    { "name": "email_check_syntax", "description": "Free (local). Syntax, normalization, typo suggestions, disposable/role/free-provider flags." },
+    { "name": "email_validate_deliverability", "description": "Paid (your Apify token). DNS/MX, null MX, SPF/DMARC, mail provider and a verdict." },
+    { "name": "sanctions_list_sources", "description": "Free (local). Lists covered, issuing authorities and disclaimer." },
+    { "name": "sanctions_screen_names", "description": "Paid (your Apify token). Fuzzy screening against OFAC, EU, UK and UN lists." },
+    { "name": "osv_query_packages", "description": "Free (calls api.osv.dev). Vulnerable or not, plus advisory IDs, for exact package versions." },
+    { "name": "osv_get_vulnerability", "description": "Free (calls api.osv.dev). Full OSV advisory records." },
+    { "name": "osv_audit_dependencies", "description": "Paid (your Apify token). Manifest/lockfile audit with severity, fixes and recommended versions." },
+    { "name": "trust_screen_lead", "description": "Paid (your Apify token). Email check plus sanctions screening merged into a pass/review/block decision." }
+  ],
+  "tools_generated": false,
+  "keywords": ["pii", "redaction", "secrets", "email-validation", "sanctions", "osv", "vulnerability", "ai-agents"],
+  "license": "MIT",
+  "privacy_policies": ["https://fairquery.github.io/privacy/"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=20.0.0" }
+  },
+  "user_config": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token (optional)",
+      "description": "Optional. YOUR OWN Apify API token, only needed for the paid tools; usage is billed to your Apify account. Leave empty to use only the free local tools. Create one at https://console.apify.com/settings/integrations (a scoped token limited to fairquery/* Actors is recommended).",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
+}
