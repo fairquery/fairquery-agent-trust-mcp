@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.9 - 2026-10-18
+- Tool text only (Glama conciseness pass): BEHAVIOR no longer restates the read-only / idempotent annotations (only real exceptions stay, e.g. the per-call salt of redactionStyle "hash", live DNS, list snapshots); RETURNS no longer repeats field lists that `outputSchema` already defines; "free", token and limit statements appear once per tool; trust_screen_lead prices appear only under COST; sanctions_list_sources RETURNS no longer mentions pricing.
+- Disambiguation: pii_guard_documents, email_validate_deliverability and osv_audit_dependencies now start WHEN with when to pick them over their free counterpart; email_check_syntax states it is synchronous with no rate limit (10,000 addresses well under a second).
+- No tool names, input or output schemas, limits, behavior or prices changed.
+
 ## 1.0.8 - 2026-10-18
 - Metadata only: the Fairquery blog moved to https://getfairquery.com, so `homepage` (npm), `websiteUrl` (MCP Registry) and the MCPB manifest author URL, homepage and privacy policy now point there (old fairquery.github.io links 301). No tool, input, limit or price changes.
 - Packaging: `npm run build:mcpb` also builds `<name>-smithery.mcpb` for Smithery uploads. Smithery CLI 1.2.0 passes manifest `tools` straight into an MCP server card, and Smithery's API rejects tools that have no `inputSchema` (`400 Invalid input: expected object, received undefined`, once per tool). The MCPB 0.3 manifest allows only `name`/`description`, so the variant adds each tool's `inputSchema`/`outputSchema`/`annotations` from the server's own `tools/list`, and changes nothing else. `test:mcpb` checks both bundles, the Smithery card (valid MCP Tools, optional `apify_token`), and that the two differ only in those tool schemas.
