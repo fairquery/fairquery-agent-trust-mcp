@@ -20,7 +20,9 @@
     "start": "node dist/index.js",
     "smoke": "node scripts/smoke-test.mjs",
     "test:live": "node scripts/live-test.mjs",
-    "test:paid": "node scripts/live-test.mjs --paid"
+    "test:paid": "node scripts/live-test.mjs --paid",
+    "build:mcpb": "bash scripts/build-mcpb.sh",
+    "test:mcpb": "MCPB_TEST_FREE_CALL='{\"name\":\"email_check_syntax\",\"arguments\":{\"emails\":[\"someone@gmial.com\"]}}' MCPB_TEST_PAID_CALL='{\"name\":\"sanctions_screen_names\",\"arguments\":{\"names\":[\"x\"]}}' node scripts/test-mcpb.mjs build/fairquery-agent-trust-mcp-$npm_package_version.mcpb"
   },
   "engines": {
     "node": ">=20"

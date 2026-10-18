@@ -109,6 +109,13 @@ node dist/index.js --http                                # Streamable HTTP on ht
 docker build -t fairquery-trust-mcp . && docker run -i --rm -e APIFY_TOKEN fairquery-trust-mcp
 ```
 
+### MCPB bundle (Smithery local install, Claude Desktop)
+`manifest.json` describes an [MCPB](https://github.com/modelcontextprotocol/mcpb) bundle that runs this server locally over stdio. The bundle asks for one optional, sensitive setting: **your own** Apify API token. Leave it empty to use only the free tools.
+```bash
+npm run build:mcpb   # -> build/fairquery-agent-trust-mcp-<version>.mcpb (dist + production node_modules)
+npm run test:mcpb    # unpack, initialize, tools/list, free call, paid call without token -> APIFY_TOKEN_MISSING
+```
+
 ## Tests
 ```bash
 npm run smoke        # initialize + tools/list + guide/annotation checks, no token
