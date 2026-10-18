@@ -28,4 +28,4 @@ Please **do not open a public issue** for security problems.
 
 Response targets: acknowledgement within **3 business days**, initial assessment within **7 days**, and a fix or mitigation for critical issues within **30 days**, with coordinated disclosure and credit if you want it.
 
-Full data-handling details for all Fairquery tools: https://fairquery.github.io/security/
+Full data-handling details for all Fairquery tools: https://getfairquery.com/security/
