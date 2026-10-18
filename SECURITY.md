@@ -23,7 +23,7 @@
 
 ## Reporting a vulnerability
 Please **do not open a public issue** for security problems.
-- Email **fairquery@proton.me** with a description, the affected version, reproduction steps and the impact. Or
+- Email **info@getfairquery.com** with a description, the affected version, reproduction steps and the impact. Or
 - Use **Report a vulnerability** on this repository's **Security** tab (GitHub private vulnerability reporting).
 
 Response targets: acknowledgement within **3 business days**, initial assessment within **7 days**, and a fix or mitigation for critical issues within **30 days**, with coordinated disclosure and credit if you want it.
