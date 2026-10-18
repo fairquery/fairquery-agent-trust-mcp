@@ -2,7 +2,7 @@
 
 ## Cost and secret model
 - **Free tools run only on your machine.** They never call Apify, any Fairquery-owned endpoint, or use any Fairquery secret.
-  - `pii_*` (scan/redact/list), `email_check_syntax` and `sanctions_list_sources` make **no network requests at all**.
+  - `pii_*` (list, scan, redact, restore; not the paid `pii_guard_documents`), `email_check_syntax` and `sanctions_list_sources` make **no network requests at all**.
   - `osv_query_packages` and `osv_get_vulnerability` call **only `https://api.osv.dev`** (Google's public OSV API).
 - **Paid tools** (`pii_guard_documents`, `email_validate_deliverability`, `sanctions_screen_names`, `osv_audit_dependencies`, `trust_screen_lead`) call public Fairquery Apify Actors using **your own** `APIFY_TOKEN`. Runs are billed to your Apify account. The token is read from the environment when a paid tool is called. It is never logged, returned, or included in error messages (it is scrubbed from upstream error text).
 - The repository and package contain **no tokens, keys or credentials**.
@@ -18,7 +18,7 @@
 ## Supported versions
 | Version | Supported |
 | --- | --- |
-| 1.0.x (latest npm release of `@fairquery/agent-trust-mcp`) | Yes |
+| Latest npm release of `@fairquery/agent-trust-mcp` (currently 1.1.x) | Yes |
 | Older releases | No. Please upgrade first |
 
 ## Reporting a vulnerability
