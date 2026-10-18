@@ -3,19 +3,19 @@
   "manifest_version": "0.3",
   "name": "fairquery-agent-trust-mcp",
   "display_name": "Fairquery Agent Trust & Data Safety",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Local MCP server: PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents. Free local tools; optional paid tools use your own Apify token.",
   "long_description": "Runs on your machine over stdio. Free tools need no account or token: PII and secret scanning/redaction, email syntax/typo/disposable checks, the sanctions list catalog, and OSV.dev vulnerability lookups (package names and versions are sent from your machine to api.osv.dev). Optional paid tools run public Fairquery Actors on Apify with YOUR OWN Apify API token and are billed to your Apify account; leave the token empty to use only the free tools. Fairquery code sends nothing to Fairquery. Tip: use an Apify scoped token limited to running fairquery/* Actors.",
   "author": {
     "name": "Fairquery",
     "email": "fairquery@proton.me",
-    "url": "https://fairquery.github.io/"
+    "url": "https://getfairquery.com/"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/fairquery/fairquery-agent-trust-mcp"
   },
-  "homepage": "https://fairquery.github.io/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "homepage": "https://getfairquery.com/posts/give-ai-agent-trust-safety-tools-mcp-server/",
   "documentation": "https://github.com/fairquery/fairquery-agent-trust-mcp#readme",
   "support": "https://github.com/fairquery/fairquery-agent-trust-mcp/issues",
   "icon": "icon.png",
@@ -47,7 +47,7 @@
   "tools_generated": false,
   "keywords": ["pii", "redaction", "secrets", "email-validation", "sanctions", "osv", "vulnerability", "ai-agents"],
   "license": "MIT",
-  "privacy_policies": ["https://fairquery.github.io/privacy/"],
+  "privacy_policies": ["https://getfairquery.com/privacy/"],
   "compatibility": {
     "platforms": ["darwin", "win32", "linux"],
     "runtimes": { "node": ">=20.0.0" }

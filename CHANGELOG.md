@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased (repo only, not an npm release; npm package unchanged)
+## 1.0.8 - 2026-10-18
+- Metadata only: the Fairquery blog moved to https://getfairquery.com, so `homepage` (npm), `websiteUrl` (MCP Registry) and the MCPB manifest author URL, homepage and privacy policy now point there (old fairquery.github.io links 301). No tool, input, limit or price changes.
 - Packaging: `npm run build:mcpb` also builds `<name>-smithery.mcpb` for Smithery uploads. Smithery CLI 1.2.0 passes manifest `tools` straight into an MCP server card, and Smithery's API rejects tools that have no `inputSchema` (`400 Invalid input: expected object, received undefined`, once per tool). The MCPB 0.3 manifest allows only `name`/`description`, so the variant adds each tool's `inputSchema`/`outputSchema`/`annotations` from the server's own `tools/list`, and changes nothing else. `test:mcpb` checks both bundles, the Smithery card (valid MCP Tools, optional `apify_token`), and that the two differ only in those tool schemas.
 
 ## 1.0.7 - 2026-10-18
