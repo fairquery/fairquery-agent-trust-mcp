@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased (repo only, not an npm release)
-- Packaging: `manifest.json` (MCPB manifest 0.3), `assets/icon.png`, `npm run build:mcpb` and `npm run test:mcpb` to build and test a local-install `.mcpb` bundle (for Smithery's local install and MCPB-aware clients). `APIFY_TOKEN` is an optional, sensitive user setting that defaults to empty. No server code, tool, input, limit or price changes; the npm package stays 1.0.6.
+## 1.0.7 - 2026-10-18
+- Fix: an empty, placeholder or unsubstituted `APIFY_TOKEN` (for example `""`, `${user_config.apify_token}` as passed by Smithery's local runner when the optional token setting is left blank, `<optional-your-apify-token>` copied from the README, `{{APIFY_TOKEN}}`, `$APIFY_TOKEN`, `%APIFY_TOKEN%`, `undefined`, `null`) is now treated as missing, so paid tools return `APIFY_TOKEN_MISSING` locally instead of calling Apify and failing with `APIFY_TOKEN_INVALID`. Surrounding whitespace and one layer of quotes are stripped from real tokens. The token is never logged.
+- Tests: `scripts/test-token.mjs` (unit cases plus Smithery-runner and MCPB-host emulation of the manifest's `mcp_config`), run by `npm run smoke` and by `npm run test:mcpb` against the unpacked bundle.
+- Packaging: `manifest.json` (MCPB manifest 0.3), `assets/icon.png`, `npm run build:mcpb` and `npm run test:mcpb` to build and test a local-install `.mcpb` bundle (for Smithery's local install and MCPB-aware clients). `APIFY_TOKEN` is an optional, sensitive user setting that defaults to empty. No tool, input, limit or price changes.
 
 ## 1.0.6 - 2026-10-17
 - Metadata only: more npm keywords (mcp-server, claude, cursor, pii-redaction, sanctions-screening, kyc, aml, cve, llm-security, ...), `homepage` points to the setup guide, `bugs` URL, and `websiteUrl` in the MCP Registry entry. No behavior, input, limit or price changes.
