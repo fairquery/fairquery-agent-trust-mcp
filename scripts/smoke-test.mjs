@@ -8,6 +8,12 @@ const env = { ...process.env }; delete env.APIFY_TOKEN;
 const client = new Client({ name: 'fairquery-smoke', version: '1.0.0' });
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [serverJs], env }));
 const { tools } = await client.listTools();
+{
+    const instr = client.getInstructions() ?? '';
+    const missing = tools.map((t) => t.name).filter((n) => !instr.includes(n));
+    if (missing.length) throw new Error('server instructions do not mention: ' + missing.join(', '));
+    console.log('OK server instructions mention all', tools.length, 'tools');
+}
 const expected = ['pii_list_detectors', 'pii_scan_text', 'pii_redact_text', 'pii_restore_text', 'pii_guard_documents', 'email_check_syntax', 'email_validate_deliverability', 'sanctions_list_sources', 'sanctions_screen_names', 'osv_query_packages', 'osv_get_vulnerability', 'osv_audit_dependencies', 'trust_screen_lead'];
 const names = tools.map((t) => t.name);
 const missing = expected.filter((n) => !names.includes(n));

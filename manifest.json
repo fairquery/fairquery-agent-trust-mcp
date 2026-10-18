@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "fairquery-agent-trust-mcp",
   "display_name": "Fairquery Agent Trust & Data Safety",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Local MCP server: PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents. Free local tools; optional paid tools use your own Apify token.",
   "long_description": "Runs on your machine over stdio. Free tools need no account or token: PII and secret scanning/redaction, email syntax/typo/disposable checks, the sanctions list catalog, and OSV.dev vulnerability lookups (package names and versions are sent from your machine to api.osv.dev). Optional paid tools run public Fairquery Actors on Apify with YOUR OWN Apify API token and are billed to your Apify account; leave the token empty to use only the free tools. Fairquery code sends nothing to Fairquery. Tip: use an Apify scoped token limited to running fairquery/* Actors.",
   "author": {
