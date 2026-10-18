@@ -1,0 +1,15 @@
+{
+  "name": "fairquery-agent-trust",
+  "displayName": "Fairquery Agent Trust & Data Safety",
+  "version": "1.1.2",
+  "description": "MCP server for AI agents: PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups. Free local tools; optional paid tools bill your own Apify account.",
+  "author": {
+    "name": "Fairquery",
+    "email": "info@getfairquery.com"
+  },
+  "homepage": "https://getfairquery.com/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "repository": "https://github.com/fairquery/fairquery-agent-trust-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "pii", "redaction", "email-validation", "sanctions", "osv", "security"],
+  "logo": "assets/icon.png"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "fairquery-agent-trust",
+  "version": "1.1.2",
+  "description": "PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups for AI agents. Free local tools; optional paid tools bill your own Apify account.",
+  "mcpServers": {
+    "fairquery-trust": {
+      "command": "npx",
+      "args": ["-y", "@fairquery/agent-trust-mcp@1.1.2"]
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token (optional)",
+      "description": "Only needed for the paid tools, which run on and bill YOUR Apify account. Leave empty to use the free local tools.",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    }
+  ]
+}

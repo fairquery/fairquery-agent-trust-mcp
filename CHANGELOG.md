@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 - 2026-10-18
+- Packaging only (no code, tool, schema, limit or price changes):
+  - `gemini-extension.json` at the repo root: install as a Gemini CLI extension with `gemini extensions install https://github.com/fairquery/fairquery-agent-trust-mcp`. It runs `npx -y @fairquery/agent-trust-mcp@1.1.2` and asks for one optional, sensitive setting (your own `APIFY_TOKEN`; leave it empty for the free tools).
+  - `.mcp.json` and `.cursor-plugin/plugin.json` at the repo root for Cursor plugin directories (cursor.directory).
+
 ## 1.1.1 - 2026-10-18
 - Tool text only (disambiguation pass; no tool names, schemas, limits or prices changed):
   - New server `instructions`: one rule for every free/paid pair (start free, pay only for what the paid tool adds) and the order of tools per group (pii, email, sanctions, osv), plus when trust_screen_lead is the right choice.

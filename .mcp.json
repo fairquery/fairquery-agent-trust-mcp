@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fairquery-trust": {
+      "command": "npx",
+      "args": ["-y", "@fairquery/agent-trust-mcp"],
+      "env": {
+        "APIFY_TOKEN": "${env:APIFY_TOKEN}"
+      }
+    }
+  }
+}
