@@ -101,8 +101,19 @@ function emailRow(input: string) {
     };
 }
 
+/** Server-level guide: one rule for every free/paid pair, so agents pick the right sibling. */
+export const INSTRUCTIONS = [
+    'Fairquery Agent Trust: PII/secret redaction, email checks, sanctions screening and OSV vulnerability lookups. Tools are grouped by prefix (pii_, email_, sanctions_, osv_, trust_).',
+    'Rule for every group: start with the free tool; call the paid tool only for what it adds. Paid tools run a Fairquery Apify Actor with YOUR APIFY_TOKEN and are billed to your Apify account; free tools run on your machine (osv_query_packages / osv_get_vulnerability call api.osv.dev directly).',
+    'PII: pii_scan_text (find) -> pii_redact_text (sanitize, keep the placeholder map) -> LLM -> pii_restore_text (put originals back). Paid pii_guard_documents only for NER names/addresses, URLs or PDFs. pii_list_detectors (free) lists entity types and every paid price.',
+    'Email: email_check_syntax (format, typo, disposable, role; never says "valid") -> paid email_validate_deliverability only when you need DNS/MX/SPF/DMARC.',
+    'Sanctions: sanctions_list_sources (coverage, free) -> paid sanctions_screen_names for the actual screening.',
+    'OSV: osv_query_packages (exact versions) -> osv_get_vulnerability (details by ID), both free -> paid osv_audit_dependencies only for whole manifests/lockfiles with severity and recommended versions.',
+    'trust_screen_lead = email_validate_deliverability + sanctions_screen_names in one call with a merged pass/review/block decision per lead; use it only when a lead needs both checks.',
+].join(' ');
+
 export function createServer(): McpServer {
-    const server = new McpServer({ name: 'fairquery-agent-trust', version: VERSION });
+    const server = new McpServer({ name: 'fairquery-agent-trust', version: VERSION }, { instructions: INSTRUCTIONS });
 
     // ======================= PII / SECRETS =======================
     server.registerTool('pii_list_detectors', {
@@ -233,7 +244,7 @@ export function createServer(): McpServer {
         description: guide({
             WHAT: 'Runs the Fairquery Apify Actor llm-data-guard-pii-secrets: everything pii_scan_text does PLUS person-name/location NER, street addresses, public document URLs (txt/md/json/csv/HTML/PDF text layer, <= 10 MB) and restore mode (put originals back into LLM output using a placeholder map).',
             WHEN: 'Only when you need NER names/addresses, files at URLs/PDFs, or the hosted pipeline; for plain text with regex-detectable PII/secrets use pii_scan_text / pii_redact_text (free, local).',
-            'WHEN NOT': 'Plain text scans (the free tools above), images (no OCR), email deliverability.',
+            'WHEN NOT': 'Plain text scans (pii_scan_text / pii_redact_text, free), restoring placeholders in an LLM answer (pii_restore_text, free, same result as restore mode), images (no OCR), email deliverability.',
             COST: `Paid, billed to YOUR Apify account via your APIFY_TOKEN: ${PRICING.pii_guard_documents}. Example: 10 docs with 20 findings ~ $0.02.`,
             RETURNS: 'Paged "document" rows (findings masked; output_text in redact/restore modes) or "error" rows. Tool errors: APIFY_TOKEN_MISSING, APIFY_TOKEN_INVALID, APIFY_PAYMENT_REQUIRED, APIFY_ACTOR_RUN_FAILED, APIFY_TIMEOUT, INPUT_EMPTY.',
             BEHAVIOR: 'Makes network calls: runs the Actor in your Apify account, which may fetch documentUrls. Latency seconds to a few minutes (300 s actor timeout). Up to 1000 texts / 100 URLs (10 MB each).',
@@ -290,7 +301,7 @@ export function createServer(): McpServer {
         description: guide({
             WHAT: 'Runs the Fairquery Apify Actor email-validator-mx-disposable: syntax, domain existence, MX/null-MX, disposable, role, free provider, typo suggestion, SPF/DMARC policy, mail provider; final verdict valid | risky | invalid | unknown.',
             WHEN: 'Only when MX/DNS matters (can the domain receive mail?), e.g. cleaning lists before a send or verifying a lead\'s domain; for format, typo, disposable or role checks use email_check_syntax (free, local) and pre-filter with it to avoid paying for obviously bad rows.',
-            'WHEN NOT': 'Offline format/typo checks (free email_check_syntax). It does not SMTP-probe mailboxes.',
+            'WHEN NOT': 'Offline format/typo checks (free email_check_syntax). Leads that also need sanctions screening: trust_screen_lead (one merged decision). It does not SMTP-probe mailboxes.',
             COST: `Paid, billed to YOUR Apify account via your APIFY_TOKEN: ${PRICING.email_validate_deliverability} (+ $0.00005/run). 100 emails ~ $0.08.`,
             RETURNS: 'Paged "email" rows (verdict valid | risky | invalid | unknown with reasons[]) or "error" rows. Tool errors: APIFY_TOKEN_MISSING, APIFY_TOKEN_INVALID, APIFY_PAYMENT_REQUIRED, APIFY_ACTOR_RUN_FAILED, APIFY_TIMEOUT.',
             BEHAVIOR: 'No email is sent; results change only with live DNS. Makes network calls: runs an Apify Actor (DNS/MX lookups) in your account; latency seconds to minutes (300 s timeout).',
@@ -339,7 +350,7 @@ export function createServer(): McpServer {
         description: guide({
             WHAT: 'Runs the Fairquery Apify Actor sanctions-watchlist-screener: fuzzy-match people/organisations against OFAC SDN, OFAC Consolidated, EU, UK and UN lists from the official sources (re-downloaded when the cached copy in your Apify account is older than 6 h; every row reports each list\'s publication date); optional country/DOB filters.',
             WHEN: 'KYC/KYB onboarding, vendor/counterparty checks, bulk re-screening. Put all names in ONE call (each call is one run with its own start fee; list loading takes ~2-5 s from the cache, or 10-40 s, up to ~60 s, when lists are re-downloaded).',
-            'WHEN NOT': 'PEP/adverse media, certified compliance decisions. For coverage info use free sanctions_list_sources.',
+            'WHEN NOT': 'PEP/adverse media, certified compliance decisions. For coverage info use free sanctions_list_sources. Leads that also have an email to validate: trust_screen_lead (one merged decision).',
             COST: `Paid, billed to YOUR Apify account via your APIFY_TOKEN: ${PRICING.sanctions_screen_names}. 200 names in one call ~ $0.61.`,
             RETURNS: `Paged "screening" rows (status potential_match | no_match, matches[] best first, lists_unavailable) or "error" rows. Tool errors: INPUT_EMPTY, APIFY_TOKEN_MISSING, APIFY_TOKEN_INVALID, APIFY_PAYMENT_REQUIRED, APIFY_ACTOR_RUN_FAILED, APIFY_TIMEOUT. ${SANCTIONS_DISCLAIMER}`,
             BEHAVIOR: 'Results are stable for a given list snapshot. Makes network calls: runs an Apify Actor in your account; latency seconds to minutes (300 s timeout). Up to 10,000 names.',
@@ -465,7 +476,7 @@ export function createServer(): McpServer {
         description: guide({
             WHAT: 'One call per batch of leads/counterparties: runs email_validate_deliverability on their emails and sanctions_screen_names on their person/company names IN PARALLEL, then merges results per lead with an overall decision: block (invalid email or sanctions potential_match), review (risky email), pass.',
             WHEN: 'Onboarding customers/vendors, qualifying inbound leads, CRM hygiene where both email quality and sanctions exposure matter.',
-            'WHEN NOT': 'If you only need one check, call that tool directly (cheaper). Free pre-filter: email_check_syntax.',
+            'WHEN NOT': 'Email only -> email_validate_deliverability; names only -> sanctions_screen_names (same per-item prices, no merge step). Free pre-filter first: email_check_syntax. Use this tool only when a lead needs both checks and one decision.',
             COST: `Paid, billed to YOUR Apify account via your APIFY_TOKEN: ${PRICING.trust_screen_lead}. 100 full leads ~ $0.39.`,
             RETURNS: 'Paged "lead" rows (decision pass | review | block with reasons[]; sanctions_matches holds the top 3); meta.summary counts by decision. Partial failure: the affected check shows "unavailable" and meta.errors lists codes. Tool errors: INPUT_EMPTY, APIFY_TOKEN_MISSING.',
             BEHAVIOR: 'No email is sent. Runs the email and sanctions Apify Actors in parallel (2 runs per call) in your account; ~5-45 s (sanctions lists come from a cache at most 6 h old, or are downloaded), 300 s timeout.',

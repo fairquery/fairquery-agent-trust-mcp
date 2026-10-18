@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - unreleased (preview)
+- Tool text only (disambiguation pass; no tool names, schemas, limits or prices changed):
+  - New server `instructions`: one rule for every free/paid pair (start free, pay only for what the paid tool adds) and the order of tools per group (pii, email, sanctions, osv), plus when trust_screen_lead is the right choice.
+  - trust_screen_lead WHEN NOT names the single-check tools (email_validate_deliverability, sanctions_screen_names); those two now point to trust_screen_lead for leads that need both checks.
+  - pii_guard_documents WHEN NOT points to pii_restore_text for restoring placeholders.
+
 ## 1.1.0 - 2026-10-18
 - New free tool `pii_restore_text`: puts original values back into texts (typically an LLM answer) that contain placeholders such as [EMAIL_1], using meta.placeholder_map from pii_redact_text (or placeholder_map from pii_guard_documents). Exact, case-sensitive, longest-key-first single pass; reports `unknown_placeholders` the map does not cover. 100% local, no token.
 - pii_redact_text PARAMETERS point to it instead of "restore answers yourself by string replacement".
