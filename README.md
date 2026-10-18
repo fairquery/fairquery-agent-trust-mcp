@@ -18,6 +18,7 @@ One MCP server for AI agents that handle untrusted data. It covers four jobs:
 | `pii_list_detectors` | Free (local) | Catalog of detectors, redaction styles, and pricing for every paid tool |
 | `pii_scan_text` | Free (local) | Finds PII and secrets in text. Findings are paged and show masked values only |
 | `pii_redact_text` | Free (local) | Redacts with placeholder, mask or hash style. Can return a placeholder map |
+| `pii_restore_text` | Free (local) | Puts the original values back into placeholder text (e.g. an LLM answer) using that map; lists placeholders the map does not cover |
 | `pii_guard_documents` | $0.0015/doc + $0.0002/finding | Adds NER names/addresses, URLs and PDFs, and restore mode |
 | `email_check_syntax` | Free (local) | Syntax, normalization, typo suggestions, disposable/role/free-provider flags |
 | `email_validate_deliverability` | $0.00079/email | DNS/MX, null MX, SPF/DMARC, mail provider, verdict |
@@ -37,7 +38,8 @@ Paid tools use these Apify Actors: `fairquery/llm-data-guard-pii-secrets`, `fair
 | You want to… | Use | Cost |
 |---|---|---|
 | Check a prompt, ticket or log for PII and secrets before it reaches an LLM | `pii_scan_text`, then `pii_redact_text` | Free, local |
-| Also catch names and addresses, scan PDFs or URLs, or restore placeholders after the LLM answers | `pii_guard_documents` | Paid |
+| Put the original values back into the LLM's answer after `pii_redact_text` | `pii_restore_text` | Free, local |
+| Also catch names and addresses, or scan PDFs or URLs | `pii_guard_documents` | Paid |
 | Catch typos, disposable or role addresses on a signup form | `email_check_syntax` | Free, local |
 | Check that an email's domain can receive mail (MX, null MX, SPF/DMARC) | `email_validate_deliverability` | Paid |
 | See which sanctions lists are covered and the disclaimer | `sanctions_list_sources` | Free, local |

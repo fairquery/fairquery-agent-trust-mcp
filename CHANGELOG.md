@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 - unreleased (preview)
+## 1.1.0 - 2026-10-18
 - New free tool `pii_restore_text`: puts original values back into texts (typically an LLM answer) that contain placeholders such as [EMAIL_1], using meta.placeholder_map from pii_redact_text (or placeholder_map from pii_guard_documents). Exact, case-sensitive, longest-key-first single pass; reports `unknown_placeholders` the map does not cover. 100% local, no token.
 - pii_redact_text PARAMETERS point to it instead of "restore answers yourself by string replacement".
 - manifest.json lists the tool; smoke and live tests cover the round trip, unknown placeholders, single-pass and regex-special keys.
