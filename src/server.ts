@@ -2,7 +2,7 @@
  * Fairquery Agent Trust & Data Safety MCP server (tool registration).
  *
  * FREE tools run entirely on the user's machine (no Apify, no Fairquery endpoint, no secret):
- *   pii_list_detectors, pii_scan_text, pii_redact_text, email_check_syntax,
+ *   pii_list_detectors, pii_scan_text, pii_redact_text, pii_restore_text, email_check_syntax,
  *   sanctions_list_sources, osv_query_packages (api.osv.dev only), osv_get_vulnerability (api.osv.dev only).
  * PAID tools call public Fairquery Apify Actors with the USER's own APIFY_TOKEN (billed to the user):
  *   pii_guard_documents, email_validate_deliverability, sanctions_screen_names, osv_audit_dependencies, trust_screen_lead.
@@ -164,7 +164,7 @@ export function createServer(): McpServer {
             COST: 'Free; no token.',
             RETURNS: 'One "redacted_document" row per text with output_text; meta.placeholder_map only when requested. Errors: INPUT_TOO_LARGE.',
             BEHAVIOR: 'Same input gives the same output except redactionStyle "hash" (random per-call salt). No network calls; local, milliseconds. Max 50 texts, 200,000 chars each, 500,000 total.',
-            PARAMETERS: 'texts: one element per document, 500,000 chars in total; the same value gets the same placeholder in every document of one call ([EMAIL_1] everywhere), but numbering restarts on each call. redactionStyle: "placeholder" is the only reversible style; "mask" keeps a few characters for human review; "hash" output differs between calls (random salt), so do not compare hashes across calls. returnPlaceholderMap: only has an effect with redactionStyle="placeholder" (ignored for mask/hash); the map in meta.placeholder_map holds the ORIGINAL values, so keep it out of the LLM prompt and restore answers yourself by string replacement. entityTypes / allowList / entropyScan / defaultPhoneRegion: identical semantics to pii_scan_text (filter after detection, whole-value case-insensitive allow-list). limit/offset page whole documents (one item per text, default 10 per page), not findings.',
+            PARAMETERS: 'texts: one element per document, 500,000 chars in total; the same value gets the same placeholder in every document of one call ([EMAIL_1] everywhere), but numbering restarts on each call. redactionStyle: "placeholder" is the only reversible style; "mask" keeps a few characters for human review; "hash" output differs between calls (random salt), so do not compare hashes across calls. returnPlaceholderMap: only has an effect with redactionStyle="placeholder" (ignored for mask/hash); the map in meta.placeholder_map holds the ORIGINAL values, so keep it out of the LLM prompt and restore answers with pii_restore_text (free, local). entityTypes / allowList / entropyScan / defaultPhoneRegion: identical semantics to pii_scan_text (filter after detection, whole-value case-insensitive allow-list). limit/offset page whole documents (one item per text, default 10 per page), not findings.',
             EXAMPLE: '{"texts":["Call +1 415 555 0100 or mail jane@acme.com"]} -> output_text "Call [PHONE_1] or mail [EMAIL_1]".',
         }),
         inputSchema: {
@@ -188,6 +188,44 @@ export function createServer(): McpServer {
             rows.push({ type: 'redacted_document', doc_index: i, chars: t.length, finding_count: f.length, counts_by_type: countBy(f), risk_level: riskLevel(f), output_text: red.apply(t, f).text });
         }
         return pagedResult(rows, a.offset, a.limit, { engine: 'local', redaction_style: a.redactionStyle, ...(a.returnPlaceholderMap && a.redactionStyle === 'placeholder' ? { placeholder_map: red.map } : {}) });
+    });
+
+    server.registerTool('pii_restore_text', {
+        title: 'Restore placeholders with original values (free, local)',
+        description: guide({
+            WHAT: 'Put the original values back into texts (typically an LLM answer) that contain placeholders such as [EMAIL_1], using the placeholder map from pii_redact_text or pii_guard_documents. Runs 100% on your machine.',
+            WHEN: 'After an LLM or third party answered a prompt you sanitized with pii_redact_text (redactionStyle "placeholder", returnPlaceholderMap=true), before showing the answer to the user.',
+            'WHEN NOT': 'To redact (pii_redact_text) or find PII (pii_scan_text). Masked and hashed values cannot be restored; only placeholder style is reversible.',
+            COST: 'Free; no token.',
+            RETURNS: 'One "restored_document" row per text with output_text, replacements and unknown_placeholders. Errors: INPUT_TOO_LARGE.',
+            BEHAVIOR: 'No network calls; the map never leaves your machine; milliseconds. Max 50 texts, 200,000 chars each, 500,000 total; map up to 10,000 entries.',
+            PARAMETERS: 'placeholderMap: pass meta.placeholder_map unchanged; every key is replaced wherever it occurs exactly (case-sensitive, longest key first, one pass, so a restored value is never replaced again). unknown_placeholders lists [TYPE_N]-shaped tokens left in the text that the map does not contain (the LLM invented or altered them); they stay as they are. A placeholder the LLM rewrote (e.g. "EMAIL_1" without brackets) is not restored. The output contains the ORIGINAL sensitive values: show it to the user, do not send it back to the LLM. limit/offset page whole documents (default 10 per page).',
+            EXAMPLE: '{"texts":["I will email [EMAIL_1] today."],"placeholderMap":{"[EMAIL_1]":"jane@acme.com"}} -> output_text "I will email jane@acme.com today.", replacements 1.',
+        }),
+        inputSchema: {
+            texts: textsArg,
+            placeholderMap: z
+                .record(z.string().min(1).max(200), z.string().max(10_000))
+                .refine((m) => Object.keys(m).length <= 10_000, 'placeholderMap holds at most 10,000 entries')
+                .describe('Required. Object placeholder -> original value, as returned in meta.placeholder_map by pii_redact_text (or placeholder_map by pii_guard_documents); keys 1-200 chars, values <= 10,000 chars, <= 10,000 entries. Example: {"[EMAIL_1]":"jane@acme.com","[PHONE_1]":"+14155550100"}'),
+            limit: limitArg(10, MAX_DOCS),
+            offset: offsetArg,
+        },
+        outputSchema: pagedOutputSchema,
+        annotations: { title: 'Restore placeholders (free, local)', ...LOCAL_ONLY },
+    }, async (a) => {
+        const tooBig = checkTotal(a.texts);
+        if (tooBig) return tooBig;
+        const keys = Object.keys(a.placeholderMap).sort((x, y) => y.length - x.length);
+        const re = keys.length ? new RegExp(keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null;
+        const rows = a.texts.map((t, i) => {
+            let n = 0;
+            const out = re ? t.replace(re, (m) => (n++, a.placeholderMap[m])) : t;
+            // Placeholder-shaped tokens still present in the ORIGINAL text that the map did not cover.
+            const left = [...new Set((t.match(/\[[A-Z][A-Z0-9_]*_\d+\]/g) ?? []).filter((ph) => !(ph in a.placeholderMap)))];
+            return { type: 'restored_document', doc_index: i, chars: t.length, replacements: n, unknown_placeholders: left, output_text: out };
+        });
+        return pagedResult(rows, a.offset, a.limit, { engine: 'local', map_size: keys.length });
     });
 
     server.registerTool('pii_guard_documents', {

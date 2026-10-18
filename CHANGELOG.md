@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - unreleased (preview)
+- New free tool `pii_restore_text`: puts original values back into texts (typically an LLM answer) that contain placeholders such as [EMAIL_1], using meta.placeholder_map from pii_redact_text (or placeholder_map from pii_guard_documents). Exact, case-sensitive, longest-key-first single pass; reports `unknown_placeholders` the map does not cover. 100% local, no token.
+- pii_redact_text PARAMETERS point to it instead of "restore answers yourself by string replacement".
+- manifest.json lists the tool; smoke and live tests cover the round trip, unknown placeholders, single-pass and regex-special keys.
+
 ## 1.0.9 - 2026-10-18
 - Tool text only (Glama conciseness pass): BEHAVIOR no longer restates the read-only / idempotent annotations (only real exceptions stay, e.g. the per-call salt of redactionStyle "hash", live DNS, list snapshots); RETURNS no longer repeats field lists that `outputSchema` already defines; "free", token and limit statements appear once per tool; trust_screen_lead prices appear only under COST; sanctions_list_sources RETURNS no longer mentions pricing.
 - Disambiguation: pii_guard_documents, email_validate_deliverability and osv_audit_dependencies now start WHEN with when to pick them over their free counterpart; email_check_syntax states it is synchronous with no rate limit (10,000 addresses well under a second).
