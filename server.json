@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.getfairquery/agent-trust-mcp",
+  "title": "Fairquery Agent Trust & Data Safety",
+  "description": "PII/secret redaction, email, sanctions, OSV, MCP pre-check, SEC EDGAR.",
+  "websiteUrl": "https://getfairquery.com/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "version": "1.1.13",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@fairquery/agent-trust-mcp",
+      "version": "1.1.13",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Optional. Your own Apify API token, only needed for paid tools (billed to your Apify account).",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.getfairquery.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "previousName": "io.github.fairquery/fairquery-agent-trust-mcp",
+      "movedReason": "Re-anchored on the getfairquery.com domain namespace (HTTP auth); GitHub-namespace entry is no longer maintained.",
+      "contact": "info@getfairquery.com"
+    }
+  }
+}

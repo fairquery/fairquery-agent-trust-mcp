@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "fairquery-agent-trust-mcp",
+  "display_name": "Fairquery Agent Trust & Data Safety",
+  "version": "1.1.13",
+  "description": "Local MCP server: PII/secret redaction, email checks, sanctions screening, OSV lookups, an install verdict, an MCP server pre-check, a competitor digest and SEC EDGAR filings. Free tools; optional paid tools use your own Apify token.",
+  "long_description": "Runs on your machine over stdio. Free tools need no account or token: PII and secret scanning/redaction, email syntax/typo/disposable checks, the sanctions list catalog, OSV.dev vulnerability lookups (package names and versions are sent from your machine to api.osv.dev), osv_install_verdict (OSV plus the public npm registry and PyPI JSON; not a guarantee), mcp_server_precheck, which scans tool descriptions locally, and SEC EDGAR lookups that call only www.sec.gov and data.sec.gov with User-Agent Fairquery info@getfairquery.com. A packageName that is not on disk is read from the public npm tarball and is not installed. Optional paid tools run public Fairquery Actors on Apify with YOUR OWN Apify API token and are billed to your Apify account; leave the token empty to use only the free tools. competitor_digest runs the competitor tracker in your Apify account under a named watchlist. Setting auditDependencies on mcp_server_precheck also sends a local manifest to the OSV Actor. edgar_batch_export is the only EDGAR tool that uses the token. Fairquery code sends nothing to Fairquery. Tip: use an Apify scoped token limited to running fairquery/* Actors.",
+  "author": {
+    "name": "Fairquery",
+    "email": "info@getfairquery.com",
+    "url": "https://getfairquery.com/"
+  },
+  "homepage": "https://getfairquery.com/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "documentation": "https://getfairquery.com/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "support": "https://getfairquery.com/tools/",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "pii_list_detectors", "description": "Free (local). Catalog of detectors, redaction styles and pricing for every paid tool." },
+    { "name": "pii_scan_text", "description": "Free (local). Find PII and secrets in text; findings show masked values only." },
+    { "name": "pii_redact_text", "description": "Free (local). Redact PII and secrets with placeholder, mask or hash style." },
+    { "name": "pii_restore_text", "description": "Free (local). Put original values back into an LLM answer using the placeholder map from pii_redact_text." },
+    { "name": "pii_guard_documents", "description": "Paid (your Apify token). Adds NER names/addresses, URLs and PDFs, and restore mode." },
+    { "name": "email_check_syntax", "description": "Free (local). Syntax, normalization, typo suggestions, disposable/role/free-provider flags." },
+    { "name": "email_validate_deliverability", "description": "Paid (your Apify token). DNS/MX, null MX, SPF/DMARC, mail provider and a verdict." },
+    { "name": "sanctions_list_sources", "description": "Free (local). Lists covered, issuing authorities and disclaimer." },
+    { "name": "sanctions_screen_names", "description": "Paid (your Apify token). Fuzzy screening against OFAC, EU, UK and UN lists." },
+    { "name": "osv_query_packages", "description": "Free (calls api.osv.dev). Vulnerable or not, plus advisory IDs, for exact package versions." },
+    { "name": "osv_get_vulnerability", "description": "Free (calls api.osv.dev). Full OSV advisory records." },
+    { "name": "osv_audit_dependencies", "description": "Paid (your Apify token). Manifest/lockfile audit with severity, fixes and recommended versions." },
+    { "name": "osv_install_verdict", "description": "Free. Install, pin, block or not_assessed for npm and PyPI packages. Not a guarantee. Malicious only for an OSV MAL- record." },
+    { "name": "trust_screen_lead", "description": "Paid (your Apify token). One call for leads that need both an email check and sanctions screening. Each lead has decision pass/review/block, reasons, and go_nogo go (pass only) or no_go (review or block). Not certified KYC/AML. Not an FCRA eligibility decision. Review potential matches before acting." },
+    { "name": "mcp_server_precheck", "description": "Free scan of MCP tool names and descriptions, with verdict ok, review or block. An npm package name that is not on disk is read from the public registry tarball and is not installed. Optional paid dependency audit (your Apify token)." },
+    { "name": "competitor_digest", "description": "Paid (your Apify token). Digest of what changed at competitor pages since the last run of a named watchlist in your Apify account." },
+    { "name": "edgar_resolve_company", "description": "Free (sec.gov). Resolve a US ticker, CIK or company name to an SEC CIK." },
+    { "name": "edgar_list_filings", "description": "Free (sec.gov). List one company's SEC filings with document URLs." },
+    { "name": "edgar_get_filing_index", "description": "Free (sec.gov). List the documents and exhibits of one SEC filing." },
+    { "name": "edgar_get_filing_document", "description": "Free (sec.gov). Fetch one SEC filing document as paged plain text." },
+    { "name": "edgar_get_company_facts", "description": "Free (sec.gov). XBRL financial concepts and values for one company." },
+    { "name": "edgar_get_concept_across_companies", "description": "Free (sec.gov). One XBRL concept for one period across SEC filers." },
+    { "name": "edgar_batch_export", "description": "Paid (your Apify token). Bulk SEC filings and facts for up to 50 companies." }
+  ],
+  "tools_generated": false,
+  "keywords": ["pii", "redaction", "secrets", "email-validation", "sanctions", "osv", "vulnerability", "ai-agents", "edgar", "sec"],
+  "license": "MIT",
+  "privacy_policies": ["https://getfairquery.com/privacy/"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=20.0.0" }
+  },
+  "user_config": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token (optional)",
+      "description": "Optional. YOUR OWN Apify API token, only needed for the paid tools; usage is billed to your Apify account. Leave empty to use only the free local tools. Create one at https://console.apify.com/settings/integrations (a scoped token limited to fairquery/* Actors is recommended).",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
+}

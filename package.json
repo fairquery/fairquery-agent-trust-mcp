@@ -1,0 +1,88 @@
+{
+  "name": "@fairquery/agent-trust-mcp",
+  "version": "1.1.13",
+  "mcpName": "com.getfairquery/agent-trust-mcp",
+    "description": "Fairquery Agent Trust & Data Safety MCP server: PII/secret redaction, email validation, sanctions screening, dependency checks, an npm/PyPI install verdict, a local MCP server pre-check, a competitor digest, and SEC EDGAR filings and facts for AI agents. Free local, registry and sec.gov tools + optional paid Apify-backed deep tools.",
+  "type": "module",
+  "bin": {
+    "fairquery-agent-trust-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "start": "node dist/index.js",
+    "smoke": "node scripts/smoke-test.mjs && node scripts/test-token.mjs && node scripts/test-precheck.mjs && node scripts/test-install-verdict.mjs && node scripts/test-competitor-digest.mjs && node scripts/test-asia-ids.mjs && node scripts/test-trust-screen-lead.mjs && node scripts/test-edgar.mjs",
+    "test:live": "node scripts/live-test.mjs",
+    "test:paid": "node scripts/live-test.mjs --paid",
+    "build:mcpb": "bash scripts/build-mcpb.sh",
+    "test:mcpb": "export MCPB_TEST_FREE_CALL='{\"name\":\"email_check_syntax\",\"arguments\":{\"emails\":[\"someone@gmial.com\"]}}' MCPB_TEST_PAID_CALL='{\"name\":\"sanctions_screen_names\",\"arguments\":{\"names\":[\"x\"]}}' && node scripts/test-mcpb.mjs build/fairquery-agent-trust-mcp-$npm_package_version.mcpb && node scripts/test-mcpb.mjs build/fairquery-agent-trust-mcp-$npm_package_version-smithery.mcpb build/fairquery-agent-trust-mcp-$npm_package_version.mcpb",
+    "test:token": "node scripts/test-token.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://getfairquery.com/posts/give-ai-agent-trust-safety-tools-mcp-server/",
+  "bugs": {
+    "email": "info@getfairquery.com",
+    "url": "https://getfairquery.com/tools/"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pii",
+    "redaction",
+    "secrets",
+    "email-validation",
+    "sanctions",
+    "ofac",
+    "osv",
+    "vulnerability",
+    "ai-agents",
+    "mcp-server",
+    "model-context-protocol-server",
+    "claude",
+    "claude-desktop",
+    "cursor",
+    "pii-redaction",
+    "pii-detection",
+    "sanctions-screening",
+    "kyc",
+    "aml",
+    "cve",
+    "llm-security",
+    "disposable-email",
+    "email-verification",
+    "secret-scanning",
+    "mcp-security",
+    "prompt-injection",
+    "sec",
+    "edgar",
+    "xbrl",
+    "sec-filings"
+  ],
+  "author": {
+    "name": "Fairquery",
+    "email": "info@getfairquery.com"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "libphonenumber-js": "^1.12.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "body-parser": "^2.4.0",
+    "fast-uri": "^3.1.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
